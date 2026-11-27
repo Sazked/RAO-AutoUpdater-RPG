@@ -1,6 +1,6 @@
 {
-    "version":  "0.1.0-rpg.1",
-    "download_url":  "https://github.com/Sazked/RAO-AutoUpdater-RPG/releases/download/v0.1.0-rpg.1/RAO-Client-0.1.0-rpg.1-windows-x86_64.zip",
-    "sha256":  "1769af457e42eb433519f274f349b0cd7a2851af435b70a0f09695661a28d145",
+    "version":  "0.1.0-rpg.2",
+    "download_url":  "https://github.com/Sazked/RAO-AutoUpdater-RPG/releases/download/v0.1.0-rpg.2/RAO-Client-0.1.0-rpg.2-windows-x86_64.zip",
+    "sha256":  "b54a9dbbf52082e11e3c23bdefd68169ab969b2f63623829d7bfcb3a43a81d60",
     "executable":  "rao-client.exe"
 }
