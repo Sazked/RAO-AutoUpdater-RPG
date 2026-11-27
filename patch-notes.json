@@ -1,4 +1,12 @@
 {
   "patches": [
+    {
+      "title": "Parche 0.1.0-rpg.2",
+      "date": "2026-11-27",
+      "notes": [
+        "Mejor rendimiento al caminar: el mapa se desplaza con menos trabajo por cuadro y menos tirones.",
+        "Los mapas vecinos se preparan de forma más eficiente, así cruzar de un mapa a otro es más liviano."
+      ]
+    }
   ]
 }
