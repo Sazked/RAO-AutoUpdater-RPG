@@ -5,7 +5,8 @@ param(
     [string]$ArchivePath,
 
     [Parameter(Mandatory)]
-    [ValidatePattern('^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$')]
+    # Canal RPG: solo versiones 0.1.0-rpg.N (nunca el 0.1.0-prealpha.N del PvP).
+    [ValidatePattern('^[0-9]+\.[0-9]+\.[0-9]+-rpg\.[0-9]+$')]
     [string]$Version,
 
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]*\.exe$')]
@@ -24,10 +25,20 @@ function Require-Command([string]$Name) {
     }
 }
 
+# This is the RPG update channel: it never publishes anywhere else.
+$rpgRepository = 'Sazked/RAO-AutoUpdater-RPG'
+if ($Repository -ne $rpgRepository) {
+    throw "This script only publishes to $rpgRepository, not '$Repository'."
+}
+
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 $archive = Get-Item -LiteralPath $ArchivePath
 if ($archive.Extension -ne '.zip') {
     throw 'ArchivePath must point to a .zip file.'
+}
+$expectedArchiveName = "RAO-Client-$Version-windows-x86_64.zip"
+if ($archive.Name -ne $expectedArchiveName) {
+    throw "The ZIP must be named '$expectedArchiveName' (got '$($archive.Name)')."
 }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem

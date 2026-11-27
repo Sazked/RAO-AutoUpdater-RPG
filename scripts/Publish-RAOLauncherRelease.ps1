@@ -5,9 +5,10 @@ param(
     [ValidateNotNullOrEmpty()]
     [string]$LauncherPath,
 
-    # Debe coincidir con launcher.Version del código del launcher.
+    # Debe coincidir con launcher.Version del código del launcher RPG
+    # (MAYOR.MENOR.PARCHE-rpg.N, nunca la versión de un launcher PvP).
     [Parameter(Mandatory)]
-    [ValidatePattern('^[0-9]+\.[0-9]+\.[0-9]+$')]
+    [ValidatePattern('^[0-9]+\.[0-9]+\.[0-9]+-rpg\.[0-9]+$')]
     [string]$Version,
 
     [string]$Repository = 'Sazked/RAO-AutoUpdater-RPG',
@@ -27,6 +28,12 @@ function Require-Command([string]$Name) {
     if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
         throw "Required command '$Name' was not found."
     }
+}
+
+# This is the RPG update channel: it never publishes anywhere else.
+$rpgRepository = 'Sazked/RAO-AutoUpdater-RPG'
+if ($Repository -ne $rpgRepository) {
+    throw "This script only publishes to $rpgRepository, not '$Repository'."
 }
 
 $repositoryRoot = Split-Path -Parent $PSScriptRoot

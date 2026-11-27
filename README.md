@@ -51,8 +51,17 @@ launcher RPG**; si no, el launcher no tiene qué instalar.
 
 - Cliente: `0.1.0-rpg.N` (`rao/public_version` del cliente RPG). El primero
   es `0.1.0-rpg.1`. Nunca se usa `prealpha`, que es el esquema del PvP.
-- Launcher: `MAYOR.MENOR.PARCHE` (`launcher.Version` del launcher RPG); el
-  primero es `1.0.0`. Los tags son `launcher-v<versión>` en este repositorio.
+- Launcher: `MAYOR.MENOR.PARCHE-rpg.N` (`launcher.Version` del launcher RPG); el
+  primero es `1.0.0-rpg.1`. Los tags son `launcher-v<versión>` en este
+  repositorio.
+
+Los scripts de publicación lo hacen cumplir:
+
+- solo aceptan versiones con `-rpg.N`, así que no publican acá un cliente o un
+  launcher PvP;
+- el ZIP del cliente se tiene que llamar `RAO-Client-<versión>-windows-x86_64.zip`;
+- el launcher tiene que informar esa misma versión con `--version`;
+- `-Repository` solo puede ser `Sazked/RAO-AutoUpdater-RPG`.
 
 ## Contenido
 
@@ -124,8 +133,8 @@ formato que `manifest.json` pero apunta al `.exe` del launcher. Publicar un
 parche del juego nunca lo toca, ni al revés.
 
 ```powershell
-.\scripts\Publish-RAOLauncherRelease.ps1 -LauncherPath ..\RAO-Launcher-RPG\build\RAO-Launcher-RPG.exe -Version 1.0.0
-.\scripts\Publish-RAOLauncherRelease.ps1 -LauncherPath ..\RAO-Launcher-RPG\build\RAO-Launcher-RPG.exe -Version 1.0.0 -Publish
+.\scripts\Publish-RAOLauncherRelease.ps1 -LauncherPath ..\RAO-Launcher-RPG\build\RAO-Launcher-RPG.exe -Version 1.0.0-rpg.1
+.\scripts\Publish-RAOLauncherRelease.ps1 -LauncherPath ..\RAO-Launcher-RPG\build\RAO-Launcher-RPG.exe -Version 1.0.0-rpg.1 -Publish
 ```
 
 El script verifica que el `.exe` informe esa misma versión (`--version`), crea
