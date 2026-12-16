@@ -1,6 +1,20 @@
 {
   "patches": [
     {
+      "title": "Alfa 1 (0.1.0-rpg.3)",
+      "date": "2026-12-16",
+      "notes": [
+        "Empieza la alfa: servidor propio, siempre prendido, y todos arrancan de cero.",
+        "Arrancás en nivel 1 en el Dungeon Newbie. Los skills suben con el uso y con los puntos libres de cada nivel.",
+        "Gráficos nuevos: luz según la hora, sombras, lluvia, nieve, charcos y agua. La calidad se elige en Opciones > Gráficos.",
+        "Login, selección de personaje e interfaces nuevas, con estilos para las barras.",
+        "Skins, alas y meditaciones para elegir.",
+        "Arenas contra bots y contra jugadores, de 1 contra 1 y de 2 contra 2.",
+        "Vista más ancha y mapas vecinos a la vista al llegar al borde.",
+        "Es una versión de prueba: puede haber errores. Usá una contraseña que no uses en otro lado."
+      ]
+    },
+    {
       "title": "Parche 0.1.0-rpg.2",
       "date": "2026-11-27",
       "notes": [
